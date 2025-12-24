@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kaju Katli ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+height:100vh;
+background:black;
+font-family:Arial, Helvetica, sans-serif;
+overflow:hidden;
+}
+
+/*** Floating Glow Lights ***/
+.light{
+position:absolute;
+width:10px;
+height:10px;
+background:#ff2b5a;
+border-radius:50%;
+opacity:.4;
+filter:blur(1px);
+animation:float 6s linear infinite;
+}
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(120vh);}
+}
+
+/*** SCREEN ***/
+.screen{
+width:100%;
+height:100vh;
+display:none;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+.show{display:flex;}
+
+/*** CARD ***/
+.card{
+width:90%;
+max-width:420px;
+background:linear-gradient(#1a1a1a,#000);
+padding:30px;
+border-radius:25px;
+border:1px solid #ff5a7b;
+box-shadow:0 0 35px rgba(255,55,90,.6);
+animation:pop .5s ease;
+}
+@keyframes pop{
+from{opacity:0;transform:scale(.7);}
+to{opacity:1;transform:scale(1);}
+}
+
+h1{
+font-size:34px;
+font-weight:800;
+color:white;
+text-shadow:0 0 30px #ff5b7d;
+}
+
+.sub{
+font-size:15px;
+color:#ff9fb5;
+letter-spacing:.6px;
+}
+
+/*** BUTTON ***/
+.btn{
+margin-top:18px;
+padding:12px 30px;
+border:none;
+border-radius:30px;
+font-size:17px;
+background:#ff2b5a;
+color:black;
+font-weight:800;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 0 25px #ff3a6c;
+}
+.btn:hover{transform:scale(1.06);}
+
+/*** GIFT ***/
+.gift{
+font-size:85px;
+margin-top:5px;
+animation:bounce 1.2s infinite;
+cursor:pointer;
+}
+@keyframes bounce{
+50%{transform:translateY(-8px);}
+}
+
+/*** FLOAT EFFECT ***/
+.float{animation:up 2.2s ease-in-out infinite;}
+@keyframes up{
+50%{transform:translateY(-10px);transform:scale(1.02);}
+}
+
+/*** TEXT GRID ***/
+.grid{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:10px;
+margin-top:15px;
+}
+.word{
+width:82px;
+height:82px;
+background:#2a2a2a;
+border-radius:14px;
+border:1.5px solid #ff6d8b;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:16px;
+font-weight:800;
+color:#ff9fb5;
+cursor:pointer;
+transition:.3s;
+}
+.word:hover{
+transform:scale(1.07);
+}
+.opened{
+background:#ff2b5a;
+color:white;
+}
+
+/*** LETTER ***/
+.letter{
+margin-top:15px;
+display:none;
+height:260px;
+overflow-y:auto;
+padding:12px;
+background:#111;
+border-radius:14px;
+border:1px solid #ff708e;
+color:#ffd7e1;
+text-align:left;
+}
+
+.tag{
+margin-top:6px;
+font-size:15px;
+color:#ffb5c6;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- glowing particles -->
+<script>
+for(let i=0;i<45;i++){
+let s=document.createElement("div");
+s.className="light";
+s.style.left=Math.random()*100+"%";
+s.style.animationDuration=(3+Math.random()*4)+"s";
+document.body.appendChild(s);
+}
+</script>
+
+<!-- PAGE 1 -->
+<div class="screen show" id="s1">
+<div class="card">
+<h1>For Someone Special</h1>
+<p class="sub">This is only for you, Kaju Katli ❤️</p>
+
+<div class="gift" onclick="next(2)">🎁</div>
+<p class="sub">Tap the gift</p>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="screen" id="s2">
+<div class="card float">
+<h1>Hey Kaju Katli ❤️</h1>
+<p class="sub">Something special for you…</p>
+
+<button class="btn" onclick="next(3)">Open it</button>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="screen" id="s3">
+<div class="card">
+<h1>Just For You ❤️</h1>
+<p class="sub">I don’t need a gift, because…</p>
+
+<div class="grid">
+<div class="word" onclick="reveal(this,'You')">?</div>
+<div class="word" onclick="reveal(this,'are')">?</div>
+<div class="word" onclick="reveal(this,'my')">?</div>
+<div class="word" onclick="reveal(this,'cute')">?</div>
+<div class="word" onclick="reveal(this,'queen ❤️')">?</div>
+</div>
+
+<p class="tag">Because Kaju Katli, you truly are 🌷</p>
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="screen" id="s4">
+<div class="card float">
+<h1>Thank You ❤️</h1>
+<p class="sub">Just want to tell you something…</p>
+
+<button class="btn" onclick="openLetter()">Tap To Read</button>
+
+<div class="letter" id="letter">
+
+<p>🌷 Kaju Katli…</p><br>
+
+<p>You are someone really special,</p>
+<p>someone who matters,</p>
+<p>and someone who makes everything feel better ❤️</p><br>
+
+<p>You deserve love, care, peace</p>
+<p>and happiness every single day ✨</p><br>
+
+<p>Always smile…</p>
+<p>because someone truly cares for you 😌🤍</p><br>
+
+<p><b>And yes…</b></p>
+<p><b>I really love you, Kaju Katli ❤️</b></p>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+function next(n){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show"));
+document.getElementById("s"+n).classList.add("show");
+}
+
+let opened=0;
+function reveal(box,text){
+if(box.classList.contains("opened")) return;
+box.classList.add("opened");
+box.innerHTML=text;
+opened++;
+if(opened===5){
+ setTimeout(()=>next(4),700);
+}
+}
+
+function openLetter(){
+document.getElementById("letter").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
